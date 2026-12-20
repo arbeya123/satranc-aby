@@ -1,0 +1,7 @@
+{
+  "appId": "com.aby.satranc",
+  "appName": "Satranç.ABY",
+  "webDir": "www",
+  "backgroundColor": "#14161b",
+  "android": { "allowMixedContent": false }
+}
