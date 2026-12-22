@@ -3,5 +3,13 @@
   "appName": "Satranç.ABY",
   "webDir": "www",
   "backgroundColor": "#14161b",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_rook",
+      "iconColor": "#6f9a4e"
+    }
+  }
 }
