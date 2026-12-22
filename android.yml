@@ -22,6 +22,12 @@ jobs:
           cp icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png assets/
       - run: npm install
       - run: npx cap add android
+      - name: Bildirim simgesi (kale)
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp ic_stat_rook.xml android/app/src/main/res/drawable/ic_stat_rook.xml
+      - name: Bildirim izni
+        run: sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
       - run: npx capacitor-assets generate --android --assetPath assets
       - run: npx cap sync android
       - name: Sürüm numarası
