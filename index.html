@@ -585,7 +585,20 @@ body.m5 .m5s .nm .av{padding:6px!important;width:40px!important;height:40px!impo
 .mid #tbadge{align-self:center}
 body.m5 #m5act .mid #tbadge{grid-column:1/-1;justify-self:center}
 @media (max-width:820px){.tpg{grid-template-columns:1fr}.tpp{grid-template-columns:1fr}.tph h2{font-size:24px}.tpav{width:60px;height:60px;font-size:26px}.tpq b{font-size:17px}}
-#tbadge{box-sizing:border-box;gap:6px;padding:6px 9px;margin:0 auto}#tbadge svg{width:18px;height:18px}#tbadge b{font-size:clamp(10px,calc(var(--vh,1vh)*1.6),13px);letter-spacing:.02em}</style>
+#tbadge{box-sizing:border-box;gap:6px;padding:6px 9px;margin:0 auto}#tbadge svg{width:18px;height:18px}#tbadge b{font-size:clamp(10px,calc(var(--vh,1vh)*1.6),13px);letter-spacing:.02em}#tskip{border-color:rgba(255,210,74,.55)!important;color:#ffd24a!important;font-weight:700}body.m5 #m5act .mid #tskip{grid-column:1/-1}
+/* ===== online davet ===== */
+#invov{position:fixed;inset:0;z-index:80;background:rgba(8,10,14,.88);display:flex;align-items:center;justify-content:center;animation:fadeIn .15s ease both;font-family:Inter,system-ui,sans-serif;color:#fff}
+#invov .invc{background:#1f232b;border:1px solid #2c323c;border-radius:22px;padding:24px;width:min(440px,92vw);text-align:center;animation:hPop .25s cubic-bezier(.2,.8,.2,1) both}
+#invov h3{margin:0 0 4px;font-size:24px}#invov .invs{color:#9aa3b2;font-size:14px;line-height:1.4}
+#invov .invcode{font-size:32px;font-weight:800;letter-spacing:.06em;margin:14px 0 6px;color:#7cc157;-webkit-user-select:all;user-select:all}
+#invov .invst{display:flex;align-items:center;justify-content:center;gap:10px;color:#cfd3da;margin:12px 0 18px;min-height:22px;font-weight:600}
+#invov .invsp{width:16px;height:16px;border:3px solid #3a3f4a;border-top-color:#7cc157;border-radius:50%;animation:invspin .8s linear infinite;flex:none}
+@keyframes invspin{to{transform:rotate(360deg)}}
+#invov button{display:block;width:100%;margin-top:10px;padding:16px;border:0;border-radius:14px;background:#2a2f38;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+#invov button.p{background:linear-gradient(#86d85a,#6cc046);color:#10200a}
+#invov input{width:100%;box-sizing:border-box;margin-top:14px;padding:16px;border-radius:14px;border:1px solid #373e4a;background:#262b34;color:#fff;font:inherit;font-size:24px!important;font-weight:800;letter-spacing:.12em;text-align:center;text-transform:uppercase;outline:0}
+#invov input:focus{border-color:#7cc157}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="36" y2="40"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c9d2"/></linearGradient><linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="36" y2="40"><stop offset="0" stop-color="#6c6c6c"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient></defs></svg>
@@ -756,7 +769,9 @@ const CH=[
  {id:'nuzla',n:'Nuzla',e:700,sty:1,col:'#4dd0e1',pc:'P'},
  {id:'mugo',n:'Mugo',e:1000,sty:1,col:'#ffb74d',pc:'B',ln:{greet:['Ben Mugo, hazırım!'],chat:['Çagrı’yı yenmek lazım.','Bugün Çagrı’ya hazırlanıyorum.'],win:['Çagrı’yı yenmeden seni yendim!'],lose:['Çagrı’dan önce sana yenildim...']}},
  {id:'ulas',n:'Ulaş',e:1000,sty:0,col:'#8bc34a',pc:'R',ln:{greet:['Ben Ulaş. Yalnız takılırım ama oyun olursa gelirim.','Isınmaya başladım, oynayalım.'],chat:['Gülmeyi tekrar öğretemezsin darbeyi çok kez yiyen insana.','Yalnız takılmak bana yeter.','Sporcuyum, yorulana kadar oynarım.','Ben senin no.1 dinleyicinim, sen anlat.','Kalabalık yerine bir tahta yeter.','Antrenman yapıyorum, dikkat et.'],check:['Şah! Sprint gibi geldim.'],cap:['Aldım. Tam isabet.'],oops:['Isınma hamlesiydi, sayılmaz.'],blunder:['Bu darbeyi ben bile yemezdim.'],praise:['Güzel hamle, spor gibi temiz.'],win:['Kazandım, yalnız kutlarım.','Gülmeyi öğretemezsin ama kazanmayı öğrettim.'],lose:['Darbeyi yedim, kalkarım. Sporcuyum.','Yenildim, yalnız çalışıp dönerim.'],draw:['Berabere, ikimiz de antrenman yapmış sayılız.']}},
+ {id:'furkan',n:'Furkan abe',e:1200,sty:0,col:'#1793d1',pc:'K',t:'Sakin',ln:{greet:['Selam. Sade bir oyun olsun, ben modsuz oynarım aga.','I use arch btw.','Hoş geldin. Acele yok, sakin oynayalım.'],chat:['I use arch btw.','Ben modsuz oynarım aga.','Sade hamle en iyi hamledir.','Acele etme, tahta nereye kaçıyor?','Gereksiz süs yok, sadece satranç.','Bir çay koy, sakin sakin oynarız.','Karmaşık olan her şeyi sadeleştirmeyi severim.','Kernel panic yok, sadece sakin bir pozisyon.'],check:['Şah. Sakin ol, sade bir şah.','Şah. Modsuz, saf şah.'],cap:['Aldım, sade ve temiz.','Taşı aldım, paket güncellemesi gibi.'],oops:['Pardon, yanlış tıkladım. Bu sefer terminal değil.','Eyvah, rollback lazım.'],blunder:['Bu hamle biraz fazla süslü oldu.','Sade tutsaydın daha iyi olurdu.'],praise:['Güzel hamle. Sade ve etkili.','Temiz hamle, hoşuma gitti.'],win:['Sakin sakin kazandım. I use arch btw.','Kazandım ama telaş yok, çay içelim.'],lose:['Yenildim, sorun yok. Modsuz oynadım zaten.','Güzel oyundu aga, bir dahaki sefere yine sade oynarım.'],draw:['Berabere. Dengeli ve sade.']}},
  {id:'bilo',n:'Yalancı Bilo',e:1250,sty:3,col:'#ef5350',pc:'Q',ln:{greet:['Yusufu dövcem'],chat:['Yusufu dövcem','Yusuf yusuf yusuf','Huss huss huss'],oops:['Huss huss huss'],cap:['Yusuf yusuf yusuf'],win:['Yusufu dövcem']}},
+ {id:'yusuf',n:'Yusuf bird',e:1251,sty:3,col:'#ffa000',pc:'N',t:'Kanatlı',ln:{greet:['Bilo beni dövecekmiş, önce ben döveceğim!','Ben Yusuf bird. Kanatlarım hazır!'],chat:['Bilo yine yalan söylüyor.','Beni dövecekmiş, bakalım nasıl döverse.','Kuş gibi hafifim, yakalanmam.','Bilo’ya haber verin, ben geliyorum.','Yusuf yusuf yusuf mu? Evet, benim!','Önce seni yenerim, sonra Bilo’yu döverim.','Kanat çırpmaya başladım bile.'],check:['Şah! Kuş gibi uçtum geldim!','Şah, kaçış yok!'],cap:['Yedim! Bilo’ya da bunu yapacağım.','Taşı kaptım, kuş gibi!'],oops:['Tüy döküldü, sayılmaz!','Kanadım takıldı!'],blunder:['Bu hamle Bilo’nun yalanı gibi çıktı.','Bilo olsa yalan söyleyip kaçardı bu hamleden.'],praise:['Güzel hamle! Kanat vurmaya değer.'],win:['Kazandım! Sıra Bilo’da, onu da döverim!','Bilo’yu dövmeden önce ısındım.'],lose:['Yenildim ama Bilo’yu yine döverim!','Bu kez kanadım kırıldı, Bilo’ya yetişirim.'],draw:['Berabere. Bilo olsaydı yalan söylerdi.']}},
  {id:'cagri',n:'Çagrı',e:1500,sty:1,col:'#ab47bc',pc:'N',ln:{oops:['Sayılmaz, LGS değil!'],greet:['LGS’de 500 tam puan yapacağım!'],chat:['LGS’de tam puan, 1. ben olacağım!','500 tam puan, 1. BENİM!'],check:['Şah! Tam puan hamlesi.'],win:['Tam puan! Tıpkı LGS gibi.'],lose:['Bu oyun LGS değil, sayılmaz!']}},
  {id:'miryem',n:'Mıryem',e:1800,sty:2,col:'#26a69a',pc:'R'},
  {id:'ari',n:'Ari',e:1999,sty:2,col:'#a1887f',pc:'B'},
@@ -1170,7 +1185,7 @@ function tourHTML(mode){
 <div class="tpc"><div class="tpl">SÜRE</div><div class="tpr">${TCS.map((t,i)=>`<button class="tpch${TS.tc==i?' on':''}" data-tour="tc:${i}">${t[2]}</button>`).join('')}</div><div class="tpn">Her maçta iki oyuncu da aynı süreyi kullanır.</div><button class="tpgo" data-tour="start">Turnuvayı Başlat</button></div></div></div>`}
  const st=tourStand(),nx=TN.fx.findIndex((f,k)=>!TN.res[k]),done=nx<0,played=TN.res.filter(Boolean).length,total=TN.fx.length,mx=Math.max(1,st[0].p),nmn=i=>esc(TN.names[i]);
  const hero=done?`<div class="tpv champ2">${confetti()}<div class="tptr">${ic('trophy')}</div><div class="tpt">ŞAMPİYON</div><h3>${esc(st[0].nm)}</h3><div class="tpn">${st[0].p} puan · ${st[0].w} galibiyet</div></div>`
- :`<div class="tpv"><div class="tpt">SIRADAKİ MAÇ <b>${nx+1} / ${total}</b></div><div class="tpm"><div class="tpq"><span class="tpav" style="background:${col(TN.fx[nx][0])}">${ini(TN.names[TN.fx[nx][0]])}</span><b>${nmn(TN.fx[nx][0])}</b><small>○ BEYAZ</small></div><div class="tpvs">VS</div><div class="tpq"><span class="tpav" style="background:${col(TN.fx[nx][1])}">${ini(TN.names[TN.fx[nx][1]])}</span><b>${nmn(TN.fx[nx][1])}</b><small>● SİYAH</small></div></div><button class="tpgo" data-tour="play">Maçı Oyna</button></div>`;
+ :`<div class="tpv"><div class="tpt">SIRADAKİ MAÇ <b>${nx+1} / ${total}</b></div><div class="tpm"><div class="tpq"><span class="tpav" style="background:${col(TN.fx[nx][0])}">${ini(TN.names[TN.fx[nx][0]])}</span><b>${nmn(TN.fx[nx][0])}</b><small>○ BEYAZ</small></div><div class="tpvs">VS</div><div class="tpq"><span class="tpav" style="background:${col(TN.fx[nx][1])}">${ini(TN.names[TN.fx[nx][1]])}</span><b>${nmn(TN.fx[nx][1])}</b><small>● SİYAH</small></div></div><button class="tpgo" data-tour="play">Maçı Oyna</button>${TN.fx.filter((f,x)=>!TN.res[x]).length>1?'<button class="tpa" data-tour="skip" style="width:100%">⏭ Bu maçı 3 sıra ertele</button>':''}</div>`;
  const medal=['🥇','🥈','🥉'];
  return `<div class="tp">${hd(played+' / '+total+' maç oynandı')}<div class="tpbar"><i style="width:${played/total*100}%"></i></div><div class="tpg">
 <div class="tpcol">${hero}<div class="tpc"><div class="tpl">PUAN DURUMU</div>${st.map((r,k)=>`<div class="tps${k==0&&r.p>0?' first':''}"><i class="tpfill" style="width:${r.p/mx*100}%"></i><span class="tpk">${k<3&&r.p>0?medal[k]:k+1}</span><span class="tpav s" style="background:${col(r.i)}">${ini(r.nm)}</span><span class="tpnm">${esc(r.nm)}</span><span class="tpsd">${r.g} maç · ${r.w} gal.</span><b class="tppt">${r.p}</b></div>`).join('')}</div></div>
@@ -1308,7 +1323,7 @@ const un=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();i
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!='running'){try{ac.resume()}catch(e){}}})})();
 
 /* ===== uygulama katmanı: geri tuşu · titreşim · güncelleme · kalıcı depolama ===== */
-const APP_VER='1.7.0',UPDATE_URL='https://raw.githubusercontent.com/arbeya123/satranc-aby/main/version.json';/* örn: https://raw.githubusercontent.com/KULLANICI/satranc/main/version.json  →  {"version":"1.0.1","url":"https://.../Satranc.apk","notes":"..."} */
+const APP_VER='2.0.0',UPDATE_URL='https://raw.githubusercontent.com/arbeya123/satranc-aby/main/version.json';/* örn: https://raw.githubusercontent.com/KULLANICI/satranc/main/version.json  →  {"version":"1.0.1","url":"https://.../Satranc.apk","notes":"..."} */
 const CAP=(window.Capacitor&&window.Capacitor.Plugins)||{},NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* titreşim */
 function vib(p){if(!S.vib)return;try{if(navigator.vibrate)navigator.vibrate(p);else if(CAP.Haptics)CAP.Haptics.vibrate({duration:Array.isArray(p)?60:p})}catch(e){}}
@@ -1368,6 +1383,8 @@ miryem:['Mıryem burada. Hazırsan tahtaya gel.'],
 ari:['Ari burada, bir maç yapalım mı?'],
 ismos:['67 67 67! Şah İsmoş seni maça çağırıyor.'],
 mistik:['Mustafa mıstık leblefi fıstık, gel de bir maç yapalım!'],
+yusuf:['Bilo beni dövecekmiş, gel önce sen bir maç yapalım!','Kanatlarım hazır, maça gel!','Bilo’yu dövmeden önce seninle ısınıyorum.'],
+furkan:['I use arch btw. Sakin bir maça var mısın?','Ben modsuz oynarım aga, sen de gel bir maç yapalım.','Acele yok, sade bir maç yapalım mı?'],
 arbeyaa:['Açım, çabuk oynayalım! Büyükusta seni bekliyor.','Kanala abone olmayı unutma, bir de maça gel!']};
 const LNOT=CAP.LocalNotifications;let _nt=0;
 async function schedNotif(){if(!LNOT)return;try{
@@ -1477,9 +1494,9 @@ document.addEventListener('click',e=>{
 /* ===== YENİ ANA MENÜ ===== */
 const HT=[[1,0,'1 dk','Bullet'],[1,1,'1 | 1','Bullet'],[2,1,'2 | 1','Bullet'],[3,0,'3 dk','Blitz'],[3,2,'3 | 2','Blitz'],[5,0,'5 dk','Blitz'],[5,3,'5 | 3','Blitz'],[10,0,'10 dk','Rapid'],[15,10,'15 | 10','Rapid'],[30,0,'30 dk','Rapid'],[0,0,'∞','Süresiz']];
 const HR=[['home','♟','Ana Sayfa'],['bot','♞','Botlar'],['p','♟','2 Kişi'],['pz','✦','Bulmaca'],['tour','♛','Turnuva'],['ol','◎','Online'],['hist','☰','Geçmiş'],['stat','▥','İstatistik'],['set','⚙','Ayarlar'],['rules','▤','Kurallar']];
-const HSH={gec:['Geçmiş',[['Maç Geçmişi','[data-hist]'],['İstatistiklerim','[data-stat]']]],pz:['Bulmaca',[['Mat 1','[data-pz="1"]'],['Mat 2','[data-pz="2"]'],['Mat 3','[data-pz="3"]'],['Düello (2 kişi)','[data-duel="1"]']]],tour:['Turnuva',[['Yeni turnuva','[data-tour="new"]'],['Devam et','[data-tour="cont"]']]],ol:['Online oyun',[['Oda kur','[data-ol="new"]'],['Odaya katıl','[data-ol="join"]']]]};
+const HSH={gec:['Geçmiş',[['Maç Geçmişi','[data-hist]'],['İstatistiklerim','[data-stat]']]],pz:['Bulmaca',[['Mat 1','[data-pz="1"]'],['Mat 2','[data-pz="2"]'],['Mat 3','[data-pz="3"]'],['Düello (2 kişi)','[data-duel="1"]']]],tour:['Turnuva',[['Yeni turnuva','[data-tour="new"]'],['Devam et','[data-tour="cont"]']]],ol:['Online oyun',[['🔗 Arkadaşını davet et (link)','@inv'],['Oda koduyla katıl','@room'],['Elle bağlan: kod oluştur','[data-ol="new"]'],['Elle bağlan: kodu yapıştır','[data-ol="join"]']]]};
 const H={line:'',lineFor:'',more:0,view:'home',anim:1,lastOpp:null};
-const HCARDS=[['bot','♞','Botla Oyna','12 karakter · motor','#ff9a3c,#c0501a'],['p','♟♟','2 Kişi','Aynı cihazda','#5aa9ff,#2a5db0'],['ol','◎','Online','Arkadaşınla oyna','#7cc157,#3f6a2c'],['pz','✦','Bulmaca','Mat 1 · 2 · 3 · Düello','#b07cff,#5b2fa8'],['tour','♛','Turnuva','Mini turnuva','#ffd24a,#b07a10'],['gec','☰','Geçmiş','Maçlar · istatistik','#3a4150,#222731']];
+const HCARDS=[['bot','♞','Botla Oyna','14 karakter · motor','#ff9a3c,#c0501a'],['p','♟♟','2 Kişi','Aynı cihazda','#5aa9ff,#2a5db0'],['ol','◎','Online','Arkadaşınla oyna','#7cc157,#3f6a2c'],['pz','✦','Bulmaca','Mat 1 · 2 · 3 · Düello','#b07cff,#5b2fa8'],['tour','♛','Turnuva','Mini turnuva','#ffd24a,#b07a10'],['gec','☰','Geçmiş','Maçlar · istatistik','#3a4150,#222731']];
 const HQ=[[1,0,'1 dk'],[3,2,'3 | 2'],[5,0,'5 dk'],[10,0,'10 dk'],[15,10,'15 | 10']];
 const oldB=sel=>document.querySelector('#menu '+sel);
 function pickOpp(v){const t=document.createElement('button');t.dataset.opp=v;document.body.appendChild(t);t.click();t.remove()}
@@ -1511,7 +1528,7 @@ ${H.more?`<div class="hrow"><button class="hc s${on('[data-f9="0"]')}" data-hx='
 function hGo(v){const m=document.querySelector('#home .hmain');if(!m||H.view==v){renderHome();return}m.classList.add('hout');setTimeout(()=>{H.view=v;H.anim=1;renderHome()},170)}
 function hQuickStart(){const[m,i]=(S.ht||'5,0').split(',');const o=oldB('.tc[data-m="'+m+'"][data-i="'+i+'"]');o&&o.click()}
 function hSheet(k){const [t,it]=HSH[k];const d=document.createElement('div');d.id='hsheet';d.innerHTML=`<div class="sb"><h3>${t}</h3>${it.map(([l,sel],i)=>`<button data-hsx="${i}">${l}</button>`).join('')}<button class="x" data-hsx="x">Vazgeç</button></div>`;
-  d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.hsx!='x'){const o=oldB(it[+b.dataset.hsx][1]);o&&o.click()}};document.body.appendChild(d)}
+  d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.hsx!='x'){const sel=it[+b.dataset.hsx][1];if(sel=='@inv')invHost();else if(sel=='@room')invAsk();else{const o=oldB(sel);o&&o.click()}}};document.body.appendChild(d)}
 (function(){const h=document.createElement('div');h.id='home';document.body.appendChild(h);const m=$('#menu');let was=m.classList.contains('on');
   const sync=()=>{const on=m.classList.contains('on');h.classList.toggle('on',on);if(on){if(!was){H.view='home';H.anim=1}renderHome()}was=on};new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});sync()})();
 {const _pm2=paintMenu;paintMenu=function(){_pm2();renderHome()}}
@@ -1557,7 +1574,61 @@ function m5Update(){if(!M5||!G)return;const cur=document.querySelector('.half.cu
 {const _al=applyLay;applyLay=function(){_al();m5Sync()}}
 function tBadge(){const m=document.querySelector('.mid');if(!m)return;let b=$('#tbadge');if(!b){b=document.createElement('div');b.id='tbadge';const lg=m.querySelector('.logo');lg?lg.after(b):m.prepend(b)}
   const on=!!(cfg&&cfg.tour&&TN);b.style.display=on?'':'none';if(on)b.innerHTML=`${ic('trophy')}<span><b>TURNUVA</b><small>Maç ${cfg.tour.k+1}/${TN.fx.length}</small></span>`}
-{const _rd=render;render=function(){_rd();m5Update();tBadge()}}
+function tourPostpone(k){if(!TN||TN.fx.filter((f,x)=>!TN.res[x]).length<2||TN.res[k])return false;
+  const m=TN.fx.splice(k,1)[0];TN.res.splice(k,1);const to=Math.min(k+3,TN.fx.length);TN.fx.splice(to,0,m);TN.res.splice(to,0,undefined);TN.res.length=Math.min(TN.res.length,TN.fx.length);S.T=TN;applyS();return true}
+{const _ta=tourAct;tourAct=function(a){if(a=='skip'){const k=TN?TN.fx.findIndex((f,x)=>!TN.res[x]):-1;if(k>=0&&tourPostpone(k))toast('Maç 3 sıra geriye alındı, kimse puan kaybetmedi');openTour('board');return}_ta(a)}}
+function tSkipBtn(){const m=document.querySelector('.mid');if(!m)return;let b=$('#tskip');if(!b){b=document.createElement('button');b.id='tskip';b.dataset.tskip='1';const bg=$('#tbadge');bg?bg.after(b):m.prepend(b)}
+  const on=!!(cfg&&cfg.tour&&TN&&G&&!G.over&&TN.fx.filter((f,x)=>!TN.res[x]).length>1);b.style.display=on?'':'none';b.innerHTML='⏭ Maçı Ertele'}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-tskip]'))return;if(!(cfg&&cfg.tour&&TN&&G&&!G.over))return;
+  askConfirm('Maç ertelensin mi?','Bu maç 3 sıra geriye alınır ve sıradaki maça geçilir. Kimse puan kaybetmez.',()=>{if(!(cfg&&cfg.tour&&TN&&G&&!G.over))return;if(tourPostpone(cfg.tour.k)){G.over=1;G.saved=1;G.sr=1;stopDuel();$('#menu').classList.add('on');paintMenu();toast('Maç 3 sıra geriye alındı, kimse puan kaybetmedi');openTour('board')}},'Ertele','Vazgeç')});
+{const _rd=render;render=function(){_rd();m5Update();tBadge();tSkipBtn()}}
+
+/* ===== ONLINE DAVET: link ile otomatik bağlantı (sinyalleşme: ntfy.sh) ===== */
+const SIG=window.__SIG||'https://ntfy.sh',INVITE_BASE='https://arbeya123.github.io/satranc-aby/',RA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',PKG='com.aby.satranc';
+let INV=null;
+const rndRoom=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>RA[x%RA.length]).join('');
+const fmtRoom=r=>r.replace(/(.{4})(?=.)/g,'$1-');
+const waitFor=(f,ms)=>new Promise((res,rej)=>{const t0=Date.now(),iv=setInterval(()=>{let v;try{v=f()}catch(e){}if(v){clearInterval(iv);res(v)}else if(Date.now()-t0>ms){clearInterval(iv);rej(new Error('timeout'))}},150)});
+async function sigPub(topic,msg){const n=Math.ceil(msg.length/3000)||1;for(let i=0;i<n;i++){const r=await fetch(SIG+'/'+topic,{method:'POST',body:(i+1)+'/'+n+':'+msg.slice(i*3000,(i+1)*3000)});if(!r.ok)throw new Error('pub')}}
+function sigListen(topic,cb){let stop=false,ctl=null,done=false;const buf={};
+  const got=m=>{const x=/^(\d+)\/(\d+):([\s\S]*)$/.exec(m);if(!x||done)return;buf[x[1]]=x[3];const n=+x[2];if(Object.keys(buf).length>=n){let all='';for(let i=1;i<=n;i++){if(buf[i]==null)return;all+=buf[i]}done=true;cb(all)}};
+  (async()=>{while(!stop&&!done){try{ctl=new AbortController();const r=await fetch(SIG+'/'+topic+'/sse?since=all',{signal:ctl.signal});const rd=r.body.getReader(),dec=new TextDecoder();let acc='';
+    while(!stop&&!done){const{value,done:dn}=await rd.read();if(dn)break;acc+=dec.decode(value,{stream:true});let k;while((k=acc.indexOf('\n'))>=0){const line=acc.slice(0,k).trim();acc=acc.slice(k+1);if(line.startsWith('data:')){try{const d=JSON.parse(line.slice(5));if(d.event=='message')got(d.message)}catch(e){}}}}}catch(e){}
+    if(!stop&&!done)await new Promise(r=>setTimeout(r,2500))}})();
+  return()=>{stop=true;try{ctl&&ctl.abort()}catch(e){}}}
+function invClose(){if(INV){INV.stop.forEach(f=>{try{f()}catch(e){}});clearTimeout(INV.to)}INV=null;const o=$('#invov');if(o)o.remove()}
+function invUI(html){let o=$('#invov');if(!o){o=document.createElement('div');o.id='invov';document.body.appendChild(o)}o.innerHTML=`<div class="invc">${html}</div>`}
+function invSt(t,spin){const e=$('#invst');if(e)e.innerHTML=(spin?'<span class="invsp"></span>':'')+esc(t)}
+async function invShare(){if(!INV)return;const url=INVITE_BASE+'?r='+INV.room,text='Satranç.ABY’de bir maç yapalım! Linke dokununca bağlanırsın. Oda kodu: '+fmtRoom(INV.room);
+  try{if(CAP.Share)await CAP.Share.share({title:'Satranç.ABY daveti',text,url,dialogTitle:'Daveti gönder'});else if(navigator.share)await navigator.share({title:'Satranç.ABY daveti',text,url});else{await navigator.clipboard.writeText(text+'\n'+url);toast('Davet linki kopyalandı')}}catch(e){}}
+async function invCopy(){if(!INV)return;try{await navigator.clipboard.writeText(INVITE_BASE+'?r='+INV.room);toast('Link kopyalandı')}catch(e){toast('Kopyalanamadı')}}
+async function invHost(){invClose();$('#rules').classList.remove('on');const room=rndRoom(10);INV={room,stop:[]};
+  invUI(`<h3>Arkadaşını davet et</h3><div class="invs">Linke dokunan arkadaşın kendiliğinden bağlanır.</div><div class="invcode">${fmtRoom(room)}</div><div class="invst" id="invst"></div><button class="p" data-inv="share">Davet linkini paylaş</button><button data-inv="copy">Linki kopyala</button><button data-inv="manual">Elle bağlan (kod kopyala)</button><button data-inv="x">Vazgeç</button>`);
+  invSt('Davet hazırlanıyor…',1);olHost();
+  try{const code=await waitFor(()=>{const e=$('#olo');return e&&e.value.length>20&&e.value},25000);if(!INV||INV.room!=room)return;
+    await sigPub('saby'+room+'g',code);if(!INV||INV.room!=room)return;
+    INV.stop.push(sigListen('saby'+room+'h',ans=>{if(!INV||INV.got)return;INV.got=1;$('#ola').value=ans;invSt('Arkadaşın bağlandı, oyun başlıyor…',1);olConn()}));
+    invSt('Rakip bekleniyor…',1);INV.to=setTimeout(()=>{if(INV&&INV.room==room)invSt('Süre doldu. Yeni davet oluşturabilirsin.')},600000)
+  }catch(e){invSt('Davet sunucusuna ulaşılamadı. “Elle bağlan” ile devam edebilirsin.')}}
+async function invJoin(room){room=String(room||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(room.length<6)return;invClose();INV={room,stop:[],guest:1};
+  invUI(`<h3>Odaya bağlanılıyor</h3><div class="invcode">${fmtRoom(room)}</div><div class="invst" id="invst"></div><button data-inv="manual">Elle bağlan (kod yapıştır)</button><button data-inv="x">Vazgeç</button>`);
+  invSt('Oda aranıyor…',1);olJoinUi();
+  INV.stop.push(sigListen('saby'+room+'g',async offer=>{if(!INV||INV.room!=room||INV.got)return;INV.got=1;invSt('Bağlantı hazırlanıyor…',1);$('#olj').value=offer;olJoin();
+    try{const ans=await waitFor(()=>{const e=$('#olr');return e&&e.value.length>20&&e.value},25000);await sigPub('saby'+room+'h',ans);if(INV&&INV.room==room)invSt('Bağlanılıyor…',1)}catch(e){invSt('Bağlanılamadı. Davet edenden yeni link iste.')}}));
+  INV.to=setTimeout(()=>{if(INV&&INV.room==room&&!INV.got)invSt('Oda bulunamadı veya süresi dolmuş. Davet edenden yeni link iste.')},40000)}
+function invAsk(){invClose();invUI('<h3>Oda koduyla katıl</h3><div class="invs">Arkadaşının gönderdiği oda kodunu yaz.</div><input id="invin" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EFGH-JK"><button class="p" data-inv="go">Bağlan</button><button data-inv="x">Vazgeç</button>');setTimeout(()=>{const e=$('#invin');e&&e.focus()},150)}
+function invFromUrl(u){const m=/[?&#]r=([A-Za-z0-9]{6,16})/.exec(u||'')||/^satranc:\/\/join[\/=]?([A-Za-z0-9]{6,16})/.exec(u||'');return m?m[1].toUpperCase():null}
+function invLanding(room,web){if(!NATIVE&&!web&&/Android/i.test(navigator.userAgent)){const back=encodeURIComponent(location.origin+location.pathname+'?r='+room+'&web=1');
+    invUI(`<h3>Maça davet edildin</h3><div class="invs">Oda: ${fmtRoom(room)}</div><button class="p" data-inv="web:${room}">Tarayıcıda oyna</button><button data-inv="app:intent://join/${room}#Intent;scheme=satranc;package=${PKG};S.browser_fallback_url=${back};end">Uygulamada aç</button>`)}else invJoin(room)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inv]');if(!b)return;const a=b.dataset.inv;
+  if(a=='share')invShare();else if(a=='copy')invCopy();else if(a=='x')invClose();
+  else if(a=='manual'){const o=$('#invov');if(o)o.style.display='none'}
+  else if(a=='go'){const v=($('#invin')||{}).value;if(v&&v.replace(/[^A-Za-z0-9]/g,'').length>=6)invJoin(v);else toast('Kodu eksiksiz yaz')}
+  else if(a.startsWith('web:'))invJoin(a.slice(4));
+  else if(a.startsWith('app:'))location.href=a.slice(4)});
+{const _o3=olStart;olStart=function(me,sp){invClose();_o3(me,sp)}}
+(function(){const r0=invFromUrl(location.search+location.hash),web=/[?&]web=1/.test(location.search);if(r0){try{history.replaceState(null,'',location.pathname)}catch(e){}waitFor(()=>$('#menu')&&$('#menu').classList.contains('on'),20000).then(()=>setTimeout(()=>invLanding(r0,web),500)).catch(()=>{})}
+  if(NATIVE&&CAP.App){CAP.App.addListener('appUrlOpen',ev=>{const r=invFromUrl(ev.url);if(r)invLanding(r,1)});CAP.App.getLaunchUrl&&CAP.App.getLaunchUrl().then(x=>{const r=x&&invFromUrl(x.url);if(r)waitFor(()=>$('#menu')&&$('#menu').classList.contains('on'),20000).then(()=>invLanding(r,1)).catch(()=>{})}).catch(()=>{})}})();
 </script>
 </body>
 </html>
