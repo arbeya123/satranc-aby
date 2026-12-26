@@ -22,6 +22,31 @@ jobs:
           cp icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png assets/
       - run: npm install
       - run: npx cap add android
+      - name: Davet bağlantısı (uygulama linkleri)
+        run: |
+          python3 - <<'PYX'
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p,encoding='utf-8').read()
+          f='''    <intent-filter>
+                  <action android:name="android.intent.action.VIEW"/>
+                  <category android:name="android.intent.category.DEFAULT"/>
+                  <category android:name="android.intent.category.BROWSABLE"/>
+                  <data android:scheme="satranc"/>
+              </intent-filter>
+              <intent-filter>
+                  <action android:name="android.intent.action.VIEW"/>
+                  <category android:name="android.intent.category.DEFAULT"/>
+                  <category android:name="android.intent.category.BROWSABLE"/>
+                  <data android:scheme="https" android:host="arbeya123.github.io" android:pathPrefix="/satranc-aby"/>
+              </intent-filter>
+          '''
+          i=s.index('</activity>')
+          open(p,'w',encoding='utf-8').write(s[:i]+f+s[i:])
+          PYX
+      - name: Bildirim simgesi (kale)
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp ic_stat_rook.xml android/app/src/main/res/drawable/ic_stat_rook.xml
       - name: Bildirim izni
         run: sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
       - run: npx capacitor-assets generate --android --assetPath assets
