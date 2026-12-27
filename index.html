@@ -1709,7 +1709,7 @@ let RELAYSTOP=null;
 function relayStop(){if(RELAYSTOP){try{RELAYSTOP()}catch(e){}RELAYSTOP=null}}
 function relayOpen(role,room,hk){relayStop();const topic='sabyr'+room,cid=rndRoom(8);let stop=false,lastId=null,sq=0,rq=0,ctl=null,chain=Promise.resolve(),started=false,guest=null,fails=0;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  const ch={relay:true,readyState:'connecting',live:false,onmessage:null,onclose:null,cid,
+  const ch={relay:true,readyState:'connecting',live:false,onmessage:ev=>olRecv(ev),onclose:null,cid,
     send(str){pub({f:role,k:'d',n:++sq,m:str})},close(){stop=true;try{ctl&&ctl.abort()}catch(e){}ch.readyState='closed'},drop(){try{ctl&&ctl.abort()}catch(e){}}};
   function pub(o){chain=chain.then(async()=>{for(let a=0;a<6&&!stop;a++){try{const r=await fetch(SIG+'/'+topic,{method:'POST',body:JSON.stringify(o)});if(r.ok)return}catch(e){}await sleep(600*(a+1))}if(!stop)ch.live=false})}
   ch.pub=pub;
