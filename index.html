@@ -695,7 +695,7 @@ body.m5 #m5act .mid #tbadge{grid-column:1/-1;justify-self:center}
 #home .hdaily .go{margin-left:auto;font-weight:800;color:#ffb74d;white-space:nowrap}#home .hdaily.dn .go{color:#7cc157}
 #home .hsub b{color:#fff}
 .dstk b{color:#ffb74d}
-</style>
+.invdg{margin-top:14px;text-align:left;font-size:13.5px;line-height:1.5;color:#cfd3da;background:#14161b;border:1px solid #2c323c;border-radius:12px;padding:10px 12px}.invdg div+div{margin-top:3px}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="36" y2="40"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c9d2"/></linearGradient><linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="36" y2="40"><stop offset="0" stop-color="#6c6c6c"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient></defs></svg>
@@ -1420,7 +1420,7 @@ const un=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();i
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!='running'){try{ac.resume()}catch(e){}}})})();
 
 /* ===== uygulama katmanı: geri tuşu · titreşim · güncelleme · kalıcı depolama ===== */
-const APP_VER='2.4.0',UPDATE_URL='https://raw.githubusercontent.com/arbeya123/satranc-aby/main/version.json';/* örn: https://raw.githubusercontent.com/KULLANICI/satranc/main/version.json  →  {"version":"1.0.1","url":"https://.../Satranc.apk","notes":"..."} */
+const APP_VER='2.4.1',UPDATE_URL='https://raw.githubusercontent.com/arbeya123/satranc-aby/main/version.json';/* örn: https://raw.githubusercontent.com/KULLANICI/satranc/main/version.json  →  {"version":"1.0.1","url":"https://.../Satranc.apk","notes":"..."} */
 const CAP=(window.Capacitor&&window.Capacitor.Plugins)||{},NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* titreşim */
 function vib(p){if(!S.vib)return;try{if(navigator.vibrate)navigator.vibrate(p);else if(CAP.Haptics)CAP.Haptics.vibrate({duration:Array.isArray(p)?60:p})}catch(e){}}
@@ -1465,7 +1465,7 @@ async function chkUpd(){const m=$('#updm');if(!m)return;
     if(d&&newer(d.version,APP_VER)){m.innerHTML=`Yeni sürüm var: <b>${esc(String(d.version))}</b>${d.notes?' · '+esc(String(d.notes)):''}${d.url?`<br><button class="so" data-updgo="${esc(String(d.url))}">İndir</button>`:''}`}
     else m.textContent='Uygulama güncel ('+APP_VER+').'}
   catch(e){m.textContent='Denetlenemedi, sonra tekrar dene.'}}
-{const _d=drawS;drawS=function(){_d();const b=$('#set .sbox');if(b)b.insertAdjacentHTML('beforeend',`<div class="srow"><div class="lb">Uygulama sürümü ${APP_VER}</div><button class="so" data-upd="1">Güncellemeleri denetle</button><div class="sub" id="updm"></div></div>${LNOT?'<div class="srow"><button class="so" data-ntest="1">Test bildirimi gönder</button><div class="sub" id="ntm"></div></div>':''}`)}}
+{const _d=drawS;drawS=function(){_d();const b=$('#set .sbox');if(b)b.insertAdjacentHTML('beforeend',`<div class="srow"><button class="so" data-inv="diag">Online bağlantı testi</button></div><div class="srow"><div class="lb">Uygulama sürümü ${APP_VER}</div><button class="so" data-upd="1">Güncellemeleri denetle</button><div class="sub" id="updm"></div></div>${LNOT?'<div class="srow"><button class="so" data-ntest="1">Test bildirimi gönder</button><div class="sub" id="ntm"></div></div>':''}`)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-upd]')){chkUpd();return}const g=e.target.closest('[data-updgo]');if(g){const u=g.dataset.updgo;try{CAP.Browser?CAP.Browser.open({url:u}):window.open(u,'_blank')}catch(x){window.open(u,'_blank')}}});
 (function(){let wl=null;const req=async()=>{try{if(navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request('screen')}catch(e){}};document.addEventListener('visibilitychange',req);['click','touchend'].forEach(ev=>document.addEventListener(ev,()=>{if(!wl||wl.released)req()},{passive:true}));req()})();
 
@@ -1698,7 +1698,7 @@ function sigListen(topic,cb){let stop=false,ctl=null,done=false;const buf={};
     while(!stop&&!done){const{value,done:dn}=await rd.read();if(dn)break;acc+=dec.decode(value,{stream:true});let k;while((k=acc.indexOf('\n'))>=0){const line=acc.slice(0,k).trim();acc=acc.slice(k+1);if(line.startsWith('data:')){try{const d=JSON.parse(line.slice(5));if(d.event=='message')got(d.message)}catch(e){}}}}}catch(e){}
     if(!stop&&!done)await new Promise(r=>setTimeout(r,2500))}})();
   return()=>{stop=true;try{ctl&&ctl.abort()}catch(e){}}}
-function invClose(){if(INV){INV.stop.forEach(f=>{try{f()}catch(e){}});clearTimeout(INV.to)}INV=null;const o=$('#invov');if(o)o.remove()}
+function invClose(){if(INV){INV.stop.forEach(f=>{try{f()}catch(e){}});clearTimeout(INV.to);clearInterval(INV.wi)}INV=null;const o=$('#invov');if(o)o.remove()}
 function invUI(html){let o=$('#invov');if(!o){o=document.createElement('div');o.id='invov';document.body.appendChild(o)}o.innerHTML=`<div class="invc">${html}</div>`}
 function invSt(t,spin){const e=$('#invst');if(e)e.innerHTML=(spin?'<span class="invsp"></span>':'')+esc(t)}
 async function invShare(){if(!INV)return;const url=INVITE_BASE+'?r='+INV.room,text='Satranç.ABY’de bir maç yapalım! Linke dokununca bağlanırsın. Oda kodu: '+fmtRoom(INV.room);
@@ -1727,17 +1727,29 @@ function relayOpen(role,room,hk){relayStop();const topic='sabyr'+room,cid=rndRoo
     }catch(e){}
     ch.live=false;if(stop)break;fails++;await sleep(Math.min(1000*fails,5000))}})();
   RELAYSTOP=()=>ch.close();return ch}
-async function invHost(){invClose();relayStop();$('#rules').classList.remove('on');const room=rndRoom(10);INV={room,stop:[]};
-  invUI(`<h3>Arkadaşını davet et</h3><div class="invs">Linke dokunan arkadaşın kendiliğinden bağlanır.</div><div class="invcode">${fmtRoom(room)}</div><div class="invst" id="invst"></div><button class="p" data-inv="share">Davet linkini paylaş</button><button data-inv="copy">Linki kopyala</button><button data-inv="manual">Elle bağlan (kod kopyala)</button><button data-inv="x">Vazgeç</button>`);
-  invSt('Bağlantı kontrol ediliyor…',1);
-  try{const h=await fetch(SIG+'/v1/health',{cache:'no-store'});if(!h.ok)throw 0}catch(e){invSt('Bağlantı sunucusuna (ntfy.sh) ulaşılamıyor. İnternetini kontrol et ya da “Elle bağlan”ı dene.');return}
-  if(!INV||INV.room!=room)return;const me=Math.random()<.5?'w':'b',sp=S.f9?rnd960():'';relayOpen('h',room,{me,sp});
-  invSt('Rakip bekleniyor…',1);INV.to=setTimeout(()=>{if(INV&&INV.room==room)invSt('Süre doldu. Yeni davet oluşturabilirsin.')},900000)}
+function invWatch(){if(!INV)return;const room=INV.room;INV.t0=Date.now();clearInterval(INV.wi);INV.wi=setInterval(()=>{if(!INV||INV.room!=room||!INV.ch||!$('#invst'))return;const ch=INV.ch;if(ch.readyState=='open')return;
+  const base=INV.guest?'Oda aranıyor…':'Rakip bekleniyor…';
+  if(ch.live)invSt('Sunucuya bağlı ✓ · '+base,1);else if(Date.now()-INV.t0>10000)invSt('Sunucuya bağlanılamıyor. İnternet ya da ağ engeli olabilir. “Bağlantıyı test et”e bas.');else invSt('Sunucuya bağlanılıyor…',1)},1200)}
+function invHost(){invClose();relayStop();$('#rules').classList.remove('on');const room=rndRoom(10);INV={room,stop:[]};
+  invUI(`<h3>Arkadaşını davet et</h3><div class="invs">Linke dokunan arkadaşın kendiliğinden bağlanır. İkinizde de uygulama ${APP_VER} olmalı.</div><div class="invcode">${fmtRoom(room)}</div><div class="invst" id="invst"></div><button class="p" data-inv="share">Davet linkini paylaş</button><button data-inv="copy">Linki kopyala</button><button data-inv="diag">Bağlantıyı test et</button><button data-inv="manual">Elle bağlan (kod kopyala)</button><button data-inv="x">Vazgeç</button>`);
+  const me=Math.random()<.5?'w':'b',sp=S.f9?rnd960():'';INV.ch=relayOpen('h',room,{me,sp});invSt('Sunucuya bağlanılıyor…',1);invWatch();
+  INV.to=setTimeout(()=>{if(INV&&INV.room==room)invSt('Süre doldu. Yeni davet oluşturabilirsin.')},900000)}
 function invJoin(room){room=String(room||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(room.length<6)return;invClose();relayStop();INV={room,stop:[],guest:1};
-  invUI(`<h3>Odaya bağlanılıyor</h3><div class="invcode">${fmtRoom(room)}</div><div class="invst" id="invst"></div><button data-inv="manual">Elle bağlan (kod yapıştır)</button><button data-inv="x">Vazgeç</button>`);invSt('Oda aranıyor…',1);
-  const ch=relayOpen('g',room,{onfull:()=>invSt('Oda dolu. Davet edenden yeni link iste.')});
+  invUI(`<h3>Odaya bağlanılıyor</h3><div class="invcode">${fmtRoom(room)}</div><div class="invs">Sürüm ${APP_VER}</div><div class="invst" id="invst"></div><button data-inv="diag">Bağlantıyı test et</button><button data-inv="manual">Elle bağlan (kod yapıştır)</button><button data-inv="x">Vazgeç</button>`);invSt('Sunucuya bağlanılıyor…',1);
+  const ch=relayOpen('g',room,{onfull:()=>invSt('Oda dolu. Davet edenden yeni link iste.')});INV.ch=ch;invWatch();
   const hello=()=>{if(INV&&INV.room==room&&INV.guest&&ch.readyState!='open')ch.pub({f:'g',k:'hello',c:ch.cid})};hello();setTimeout(hello,6000);setTimeout(hello,16000);
-  INV.to=setTimeout(()=>{if(INV&&INV.room==room)invSt('Oda bulunamadı veya süresi dolmuş. Davet edenden yeni link iste.')},45000)}
+  INV.to=setTimeout(()=>{if(INV&&INV.room==room&&ch.readyState!='open')invSt(ch.live?'Oda bulunamadı veya süresi dolmuş. Davet edenden yeni link iste (onda da sürüm '+APP_VER+' olmalı).':'Sunucuya bağlanılamıyor. “Bağlantıyı test et”e bas.')},45000)}
+async function invDiag(){if(!$('#invov'))invUI('<h3>Online bağlantı testi</h3><div class="invs">Sonucu bana göndermek için ekran görüntüsü al.</div><div id="invdg" class="invdg"></div><button data-inv="x">Kapat</button>');
+  let el=$('#invdg');if(!el){el=document.createElement('div');el.id='invdg';el.className='invdg';$('#invov .invc').appendChild(el)}
+  const L=[],out=()=>{el.innerHTML=L.map(x=>'<div>'+esc(x)+'</div>').join('')},T=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('zaman aşımı')),ms))]);
+  L.push('Sürüm '+APP_VER+' · '+(NATIVE?'uygulama':'tarayıcı'));L.push('İnternet: '+(navigator.onLine?'var':'YOK'));out();
+  try{const t=Date.now(),r=await T(fetch(SIG+'/v1/health',{cache:'no-store'}),7000);L.push('Sunucu (ntfy.sh): '+(r.ok?'ulaşılıyor ✓':'HTTP '+r.status)+' · '+(Date.now()-t)+' ms')}catch(e){L.push('Sunucu (ntfy.sh): ULAŞILAMIYOR ('+(e.message||e)+')')}out();
+  try{const topic='sabyd'+rndRoom(10),t=Date.now(),ctl=new AbortController();
+    const rd=(async()=>{const r=await fetch(SIG+'/'+topic+'/sse?since=all',{signal:ctl.signal});const rr=r.body.getReader(),dec=new TextDecoder();let acc='';while(true){const{value,done}=await rr.read();if(done)throw new Error('akış kapandı');acc+=dec.decode(value,{stream:true});if(acc.includes('ping-ok'))return}})();rd.catch(()=>{});
+    await T(fetch(SIG+'/'+topic,{method:'POST',body:JSON.stringify({k:'ping-ok'})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status)}),7000);L.push('Mesaj gönderme: ✓');out();
+    await T(rd,9000);L.push('Mesaj alma: ✓ · '+(Date.now()-t)+' ms');ctl.abort()}catch(e){L.push('Mesaj gönder/al: HATA ('+(e.message||e)+')')}out();
+  L.push(L.some(x=>/HATA|ULAŞILAMIYOR|YOK/.test(x))?'Sonuç: Bu ağda online kurulamıyor. Başka Wi-Fi ya da mobil veri dene.':'Sonuç: Bağlantı sağlam ✓');out()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-inv="diag"]'))invDiag()});
 function invAsk(){invClose();invUI('<h3>Oda koduyla katıl</h3><div class="invs">Arkadaşının gönderdiği oda kodunu yaz.</div><input id="invin" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EFGH-JK"><button class="p" data-inv="go">Bağlan</button><button data-inv="x">Vazgeç</button>');setTimeout(()=>{const e=$('#invin');e&&e.focus()},150)}
 function invFromUrl(u){const m=/[?&#]r=([A-Za-z0-9]{6,16})/.exec(u||'')||/^satranc:\/\/join[\/=]?([A-Za-z0-9]{6,16})/.exec(u||'');return m?m[1].toUpperCase():null}
 function invLanding(room,web){if(!NATIVE&&!web&&/Android/i.test(navigator.userAgent)){const back=encodeURIComponent(location.origin+location.pathname+'?r='+room+'&web=1');
