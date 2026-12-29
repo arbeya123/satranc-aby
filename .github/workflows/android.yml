@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    tags: ['v*']
 permissions:
   contents: write
 jobs:
@@ -76,6 +75,16 @@ jobs:
           $BT/apksigner sign --ks ks.jks --ks-pass pass:$PASS --key-pass pass:$PASS --ks-key-alias $AL --out Satranc-ABY.apk aligned.apk
       - uses: actions/upload-artifact@v4
         with: { name: Satranc-ABY-apk, path: Satranc-ABY.apk }
+      - name: Sürüm notları
+        id: ver
+        run: |
+          echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+          node -e "const n=require('./version.json').notes;console.log(Array.isArray(n)?n.map(x=>'- '+x).join('\n'):String(n||''))" > notes.md
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/v')
-        with: { files: Satranc-ABY.apk }
+        if: github.ref == 'refs/heads/main'
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: Satranç.ABY ${{ steps.ver.outputs.v }}
+          body_path: notes.md
+          files: Satranc-ABY.apk
+          make_latest: true
