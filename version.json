@@ -1,5 +1,10 @@
 {
-  "version": "2.4.1",
-  "url": "https://github.com/arbeya123/satranc-aby/releases/latest/download/Satranc-ABY.apk",
-  "notes": "Online bağlantı testi ve durum bilgisi"
+  "version": "2.5.0",
+  "url": "https://github.com/arbeya123/satranc-aby/releases/latest",
+  "notes": [
+    "Güncelleme gelince İndir düğmesi son sürüm sayfasına götürüyor.",
+    "Yeni sürüm çıkınca uygulama haber veriyor.",
+    "Güncellemeden sonra ilk açılışta Yenilikler ekranı.",
+    "Sürümler otomatik olarak Releases sayfasında yayınlanıyor."
+  ]
 }

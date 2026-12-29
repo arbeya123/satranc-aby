@@ -695,7 +695,20 @@ body.m5 #m5act .mid #tbadge{grid-column:1/-1;justify-self:center}
 #home .hdaily .go{margin-left:auto;font-weight:800;color:#ffb74d;white-space:nowrap}#home .hdaily.dn .go{color:#7cc157}
 #home .hsub b{color:#fff}
 .dstk b{color:#ffb74d}
-.invdg{margin-top:14px;text-align:left;font-size:13.5px;line-height:1.5;color:#cfd3da;background:#14161b;border:1px solid #2c323c;border-radius:12px;padding:10px 12px}.invdg div+div{margin-top:3px}</style>
+.invdg{margin-top:14px;text-align:left;font-size:13.5px;line-height:1.5;color:#cfd3da;background:#14161b;border:1px solid #2c323c;border-radius:12px;padding:10px 12px}.invdg div+div{margin-top:3px}
+/* ===== yenilikler + güncelleme uyarısı ===== */
+#wn{position:fixed;inset:0;z-index:95;background:rgba(8,10,14,.88);display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease both;font-family:Inter,system-ui,sans-serif;color:#fff;padding:16px}
+#wn .wnc{background:#1f232b;border:1px solid #2c323c;border-radius:22px;padding:22px;width:min(480px,100%);max-height:86vh;display:flex;flex-direction:column;animation:hPop .25s cubic-bezier(.2,.8,.2,1) both}
+#wn h3{margin:0 0 12px;font-size:22px}
+#wn .wnb{overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:4px}
+#wn .wnv{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #2c323c}#wn .wnv:last-child{border:0;margin:0}
+#wn .wnh{display:flex;align-items:baseline;gap:10px}#wn .wnh b{font-size:19px;color:#7cc157}#wn .wnh small{color:#9aa3b2}
+#wn .wnl{display:inline-block;margin:10px 0 4px;padding:3px 9px;border-radius:99px;background:#2f4a24;color:#b8f08e;font-size:11px;font-weight:800;letter-spacing:.06em}#wn .wnl.f{background:#4a3a14;color:#ffd479}
+#wn ul{margin:2px 0 0;padding-left:20px;font-size:15px;line-height:1.45;color:#e8ecf2}#wn li{margin:3px 0}
+#wn button{margin-top:14px;padding:16px;border:0;border-radius:14px;background:linear-gradient(#86d85a,#6cc046);color:#10200a;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+#updbn{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:99px;background:#1f2f19;border:1px solid #4f7d37;color:#d6f5bd;font:700 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:hUp .4s ease both;white-space:nowrap}
+#updbn button{border:0;border-radius:99px;padding:7px 14px;background:#7cc157;color:#10200a;font:inherit;font-weight:800;cursor:pointer}#updbn button.x{background:none;color:#9aa3b2;padding:6px 10px;font-size:18px;line-height:1}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="36" y2="40"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c9d2"/></linearGradient><linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="36" y2="40"><stop offset="0" stop-color="#6c6c6c"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient></defs></svg>
@@ -1420,7 +1433,7 @@ const un=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();i
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!='running'){try{ac.resume()}catch(e){}}})})();
 
 /* ===== uygulama katmanı: geri tuşu · titreşim · güncelleme · kalıcı depolama ===== */
-const APP_VER='2.4.1',UPDATE_URL='https://raw.githubusercontent.com/arbeya123/satranc-aby/main/version.json';/* örn: https://raw.githubusercontent.com/KULLANICI/satranc/main/version.json  →  {"version":"1.0.1","url":"https://.../Satranc.apk","notes":"..."} */
+const APP_VER='2.5.0',UPDATE_URL='https://raw.githubusercontent.com/arbeya123/satranc-aby/main/version.json';/* örn: https://raw.githubusercontent.com/KULLANICI/satranc/main/version.json  →  {"version":"1.0.1","url":"https://.../Satranc.apk","notes":"..."} */
 const CAP=(window.Capacitor&&window.Capacitor.Plugins)||{},NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* titreşim */
 function vib(p){if(!S.vib)return;try{if(navigator.vibrate)navigator.vibrate(p);else if(CAP.Haptics)CAP.Haptics.vibrate({duration:Array.isArray(p)?60:p})}catch(e){}}
@@ -1429,7 +1442,7 @@ thock=function(c){_t(c);vib(c?[16,24,16]:12)};
 alarm=function(){_a();vib([70,50,70])};
 end=function(){const r=_e.apply(this,arguments);vib([40,60,40,60,140]);return r}}
 /* kalıcı depolama: localStorage + (uygulamada) yerel Preferences yedeği */
-(function(){const K=['satranc-set','satranc-stats','satranc-games','satranc-bots','satranc-streak','satranc-rec'],P=CAP.Preferences;
+(function(){const K=['satranc-set','satranc-stats','satranc-games','satranc-bots','satranc-streak','satranc-rec','satranc-ver'],P=CAP.Preferences;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if(!P)return;const o=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(this===localStorage&&K.includes(k))try{P.set({key:k,value:String(v)})}catch(e){}};
@@ -1457,15 +1470,17 @@ else{try{history.pushState({s:1},'');addEventListener('popstate',()=>{if(goBack(
 /* güncelleme denetimi */
 const vnum=v=>String(v).split('.').map(x=>parseInt(x)||0);
 function newer(a,b){const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!=(y[i]||0))return(x[i]||0)>(y[i]||0)}return false}
+const REL_URL='https://github.com/arbeya123/satranc-aby/releases/latest';
+async function getUpd(){if(!UPDATE_URL||!navigator.onLine)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(UPDATE_URL+(UPDATE_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);return await r.json()}catch(e){clearTimeout(t);return null}}
+const notesTxt=n=>Array.isArray(n)?n.join(' · '):String(n||'');
 async function chkUpd(){const m=$('#updm');if(!m)return;
   if(!UPDATE_URL){m.textContent='Güncelleme adresi henüz ayarlanmadı.';return}
   if(!navigator.onLine){m.textContent='İnternet bağlantısı yok.';return}
-  m.textContent='Denetleniyor…';
-  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000),r=await fetch(UPDATE_URL+(UPDATE_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);const d=await r.json();
-    if(d&&newer(d.version,APP_VER)){m.innerHTML=`Yeni sürüm var: <b>${esc(String(d.version))}</b>${d.notes?' · '+esc(String(d.notes)):''}${d.url?`<br><button class="so" data-updgo="${esc(String(d.url))}">İndir</button>`:''}`}
-    else m.textContent='Uygulama güncel ('+APP_VER+').'}
-  catch(e){m.textContent='Denetlenemedi, sonra tekrar dene.'}}
-{const _d=drawS;drawS=function(){_d();const b=$('#set .sbox');if(b)b.insertAdjacentHTML('beforeend',`<div class="srow"><button class="so" data-inv="diag">Online bağlantı testi</button></div><div class="srow"><div class="lb">Uygulama sürümü ${APP_VER}</div><button class="so" data-upd="1">Güncellemeleri denetle</button><div class="sub" id="updm"></div></div>${LNOT?'<div class="srow"><button class="so" data-ntest="1">Test bildirimi gönder</button><div class="sub" id="ntm"></div></div>':''}`)}}
+  m.textContent='Denetleniyor…';const d=await getUpd();
+  if(!d){m.textContent='Denetlenemedi, sonra tekrar dene.';return}
+  if(newer(d.version,APP_VER))m.innerHTML=`Yeni sürüm var: <b>${esc(String(d.version))}</b>${d.notes?'<br>'+esc(notesTxt(d.notes)):''}<br><small>İndirdikten sonra APK’yı aç; yeni sürüm üstüne kurulur, verilerin silinmez.</small><br><button class="so" data-updgo="${REL_URL}">İndir (son sürüm sayfası)</button>`;
+  else m.textContent='Uygulama güncel ('+APP_VER+').'}
+{const _d=drawS;drawS=function(){_d();const b=$('#set .sbox');if(b)b.insertAdjacentHTML('beforeend',`<div class="srow"><button class="so" data-inv="diag">Online bağlantı testi</button></div><div class="srow"><button class="so" data-wn="1">Yenilikler</button></div><div class="srow"><div class="lb">Uygulama sürümü ${APP_VER}</div><button class="so" data-upd="1">Güncellemeleri denetle</button><div class="sub" id="updm"></div></div>${LNOT?'<div class="srow"><button class="so" data-ntest="1">Test bildirimi gönder</button><div class="sub" id="ntm"></div></div>':''}`)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-upd]')){chkUpd();return}const g=e.target.closest('[data-updgo]');if(g){const u=g.dataset.updgo;try{CAP.Browser?CAP.Browser.open({url:u}):window.open(u,'_blank')}catch(x){window.open(u,'_blank')}}});
 (function(){let wl=null;const req=async()=>{try{if(navigator.wakeLock&&!document.hidden)wl=await navigator.wakeLock.request('screen')}catch(e){}};document.addEventListener('visibilitychange',req);['click','touchend'].forEach(ev=>document.addEventListener(ev,()=>{if(!wl||wl.released)req()},{passive:true}));req()})();
 
@@ -1872,6 +1887,24 @@ function ovExtra(){if(!G||!G.over)return;document.querySelectorAll('[id^="r-"].o
 {const _rd5=render;render=function(){_rd5();try{ovExtra()}catch(e){}}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-hdaily]')){startDaily();return}const b=e.target.closest('[data-a="share"]');if(b)shareCard(cfg.puz&&PZ&&PZ.daily?'daily':'game')});
 try{renderHome()}catch(e){}
+
+/* ===== YENİLİKLER ekranı + otomatik güncelleme uyarısı ===== */
+const CHANGELOG=[{v:"2.5.0",n:["Güncelleme gelince İndir düğmesi seni doğrudan GitHub’daki son sürüm sayfasına götürüyor.", "Yeni sürüm çıkınca uygulama haber veriyor (ekranın üstünde küçük bir uyarı).", "Güncellemeden sonra ilk açılışta bu Yenilikler ekranı çıkıyor. Ayarlar’dan da açabilirsin.", "Güncellemeler artık uygulamanın üstüne kuruluyor, istatistiklerin ve botların silinmiyor."],f:[]},{v:"2.4.1",n:["Online davet ekranında bağlantı durumu ve “Bağlantıyı test et” düğmesi.", "Ayarlar’a “Online bağlantı testi” eklendi."],f:["Online davette sunucu kontrolü yüzünden bağlanamama ihtimali azaltıldı."]},{v:"2.4.0",n:["Online hamleler artık internet üzerinden küçük mesajlarla taşınıyor; farklı ağlarda ve mobil veride de çalışmalı.", "Bağlantı kopunca kendiliğinden yeniden bağlanıyor, kaçırılan hamleler geri geliyor."],f:["Online davet linkiyle bağlanamama sorunu üzerine çalışıldı."]},{v:"2.3.0",n:["Botlar seni hatırlıyor: her botla skorun tutuluyor, maça başlarken eski maçı konuşuyorlar.", "Günün bulmacası ve günlük seri sayacı. Her akşam hatırlatma bildirimi.", "Maç sonunda sonuç kartı: resim olarak paylaşabilirsin."],f:[]},{v:"2.2.0",n:["Kendi botunu yarat: adı, gücü, tarzı, rengi ve cümleleri sen seç."],f:[]},{v:"2.1.0",n:["Telefon arayüzü baştan yapıldı: soldan açılan menü, düzenli bot ekranı, etiketli oyun düğmeleri."],f:["Telefonda bot ekranının sağa taşması ve menü şeridinin yarım görünmesi düzeltildi."]},{v:"2.0.0",n:["Online davet linki: arkadaşın linke dokununca bağlanıyor.", "Yeni bot: Yusuf bird (1251 Elo)."],f:[]},{v:"1.9.0",n:["Turnuvada maç erteleme: maç 3 sıra geriye gidiyor, kimse puan kaybetmiyor."],f:[]},{v:"1.8.0",n:["Yeni bot: Furkan abe (1200 Elo, “I use arch btw”)."],f:[]},{v:"1.7.0",n:["Turnuva sayfası yenilendi: puan durumu, maç listesi, şampiyon kartı.", "Turnuva maçlarında TURNUVA rozeti."],f:[]},{v:"1.6.0",n:["Yeni oyun ekranı: oyuncu şeritleri, eğitmen kartı, materyal grafiği, hamle listesi.", "Karakterin cümleleri ismin yanındaki balonda çıkıyor."],f:["Bota yenilince tahtanın dönmesi ve yanlış “Kazandın” yazısı düzeltildi."]},{v:"1.5.0",n:["Yeni Ana Sayfa kartları, daralan sol menü ve yumuşak geçişler."],f:[]},{v:"1.2.0",n:["Botlar sayfası ve kaydırıcıyla ayarlanan Satranç Motoru.", "Mıstık at ile çatal atınca “ÇATALOVSKİ” diyor."],f:[]}];
+function wnHtml(list){return list.map(c=>`<div class="wnv"><div class="wnh"><b>${esc(c.v)}</b></div>${c.n&&c.n.length?`<span class="wnl">YENİ</span><ul>${c.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.f&&c.f.length?`<span class="wnl f">DÜZELTİLDİ</span><ul>${c.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}
+function wnOpen(list,title){const old=$('#wn');if(old)old.remove();const o=document.createElement('div');o.id='wn';o.innerHTML=`<div class="wnc"><h3>${esc(title)}</h3><div class="wnb">${wnHtml(list)}</div><button data-wn="ok">Tamam</button></div>`;document.body.appendChild(o)}
+function wnStartup(){let seen=null;try{seen=localStorage.getItem('satranc-ver')}catch(e){}
+  if(seen==APP_VER)return false;
+  let list;if(!seen){if(!['satranc-stats','satranc-games','satranc-rec','satranc-bots','satranc-streak'].some(k=>localStorage.getItem(k)!=null)){try{localStorage.setItem('satranc-ver',APP_VER)}catch(e){}return false}list=CHANGELOG.slice(0,1)}
+  else list=CHANGELOG.filter(c=>newer(c.v,seen)&&!newer(c.v,APP_VER)).slice(0,6);
+  if(!list.length){try{localStorage.setItem('satranc-ver',APP_VER)}catch(e){}return false}
+  wnOpen(list,'Satranç.ABY '+APP_VER+' — Neler yeni?');return true}
+function showUpdBanner(d){if($('#updbn')||$('#wn'))return;const b=document.createElement('div');b.id='updbn';b.innerHTML=`<span>Yeni sürüm <b>${esc(String(d.version))}</b> var</span><button data-updgo="${REL_URL}">İndir</button><button class="x" data-updx="${esc(String(d.version))}" aria-label="Kapat">×</button>`;document.body.appendChild(b)}
+async function autoUpd(){if(!NATIVE||!navigator.onLine)return;let last=0;try{last=+localStorage.getItem('satranc-updchk')||0}catch(e){}if(Date.now()-last<6*3600e3)return;try{localStorage.setItem('satranc-updchk',Date.now())}catch(e){}
+  const d=await getUpd();if(d&&newer(d.version,APP_VER)&&localStorage.getItem('satranc-updskip')!=String(d.version))showUpdBanner(d)}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wn]');if(w){if(w.dataset.wn=='ok'){try{localStorage.setItem('satranc-ver',APP_VER)}catch(x){}const o=$('#wn');if(o)o.remove()}else wnOpen(CHANGELOG.slice(0,3),'Yenilikler');return}
+  const x=e.target.closest('[data-updx]');if(x){try{localStorage.setItem('satranc-updskip',x.dataset.updx)}catch(y){}const b=$('#updbn');if(b)b.remove();return}
+  if(e.target.closest('#updbn [data-updgo]')){const b=$('#updbn');if(b)b.remove()}});
+waitFor(()=>$('#menu')&&$('#menu').classList.contains('on')&&!$('#invov'),30000).then(()=>setTimeout(()=>{const shown=wnStartup();if(!shown)setTimeout(autoUpd,1500)},1200)).catch(()=>{});
 </script>
 </body>
 </html>

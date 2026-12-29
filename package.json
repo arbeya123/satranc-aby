@@ -1,8 +1,8 @@
 {
   "name": "satranc-aby",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "private": true,
-  "description": "Satranç.ABY",
+  "description": "Satran\u00e7.ABY",
   "dependencies": {
     "@capacitor/android": "^6.2.0",
     "@capacitor/app": "^6.0.0",
